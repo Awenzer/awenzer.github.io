@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Awen Escoulan</title>
+  <meta name="description" content="Contacter Awen Escoulan — collaboration créative, poste ou master en direction artistique.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>:root{--sky-a:#FCEEEA;--sky-b:#F2C4CB} body{background:var(--paper)}</style>
+</head>
+<body data-page="contact">
+
+  <div class="sky" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span>Voir</span></div>
+
+  <header class="nav">
+    <a href="index.html" class="nav-brand">Awen Escoulan</a>
+    <ul class="nav-links">
+      <li><a href="index.html#desert">Films</a></li>
+      <li><a href="index.html#foret">Galian</a></li>
+      <li><a href="index.html#profondeurs">Montage</a></li>
+      <li><a href="index.html#observatoire">Savoir-faire</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li class="sep"></li>
+      <li><a href="projects.html">Archive</a></li>
+    </ul>
+    <button class="nav-burger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+  <div class="drawer">
+    <a href="index.html"><span class="num">0</span>Le voyage</a>
+    <a href="index.html#desert"><span class="num">i</span>Films</a>
+    <a href="index.html#foret"><span class="num">ii</span>Galian</a>
+    <a href="index.html#profondeurs"><span class="num">iii</span>Montage</a>
+    <a href="index.html#observatoire"><span class="num">iv</span>Savoir-faire</a>
+    <a href="projects.html"><span class="num">—</span>Archive</a>
+    <p class="drawer-foot">awen.escoulan@gmail.com · 06 49 89 21 73</p>
+  </div>
+
+  <section class="page-band" id="band">
+    <div class="band-text">
+      <span class="eyebrow">Épilogue · Contact</span>
+      <h1>Travaillons<br><em>ensemble</em>.</h1>
+      <p class="lead">En recherche d'un poste dans la création ou d'un master en direction artistique sur <em>Paris, Bordeaux ou Rennes</em>. Ouvert à toute collaboration créative.</p>
+    </div>
+  </section>
+
+  <main class="contact-wrap">
+    <div>
+      <dl class="contact-lines">
+        <div class="contact-line"><dt>Email</dt><dd><a href="mailto:awen.escoulan@gmail.com">awen.escoulan@gmail.com</a><small>Réponse sous 48h</small></dd></div>
+        <div class="contact-line"><dt>Téléphone</dt><dd><a href="tel:+33649892173">06 49 89 21 73</a><small>Disponible en journée</small></dd></div>
+        <div class="contact-line"><dt>Lieu</dt><dd>Paris · Bordeaux · Rennes<small>Mobilité France</small></dd></div>
+        <div class="contact-line"><dt>Statut</dt><dd><span class="status">Disponible</span><small>Recherche 2025 — 2026</small></dd></div>
+        <div class="contact-line"><dt>Réseaux</dt><dd style="display:flex;gap:20px;flex-wrap:wrap">
+          <a href="https://youtube.com/@awenzer" target="_blank" rel="noopener">YouTube ↗</a>
+          <a href="https://instagram.com/awnzer" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="https://linkedin.com/in/awen-escoulan" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </dd></div>
+      </dl>
+      <p class="log">
+        <i>whoami</i> — <b>Awen Escoulan · 21 ans · Créateur</b><br>
+        <i>skills</i> — <b>Vidéo · Motion · 3D · DA · Content</b><br>
+        <i>reach</i> — <b>awen.escoulan@gmail.com</b>
+      </p>
+    </div>
+
+    <!--
+      POUR ACTIVER L'ENVOI D'EMAILS :
+      1. Créez un compte gratuit sur https://formspree.io
+      2. Créez un formulaire et copiez votre endpoint (ex : https://formspree.io/f/xxxxxyyy)
+      3. Remplacez action="YOUR_FORMSPREE_ENDPOINT" ci-dessous par votre URL
+    -->
+    <form class="form" id="contact-form" action="YOUR_FORMSPREE_ENDPOINT" method="POST" novalidate>
+      <h2>Un projet, une idée, <em>une planète</em>&nbsp;?</h2>
+      <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio">
+      <input type="hidden" name="_replyto" id="f-replyto">
+      <div class="field"><input type="text" id="f-name" name="nom" placeholder=" " autocomplete="name" required><label for="f-name">Votre nom</label></div>
+      <div class="field"><input type="email" id="f-email" name="email" placeholder=" " autocomplete="email" required><label for="f-email">Votre email</label></div>
+      <div class="field"><input type="text" id="f-subject" name="sujet" placeholder=" "><label for="f-subject">Sujet — collaboration, stage, master…</label></div>
+      <div class="field"><textarea id="f-message" name="message" rows="4" placeholder=" " required></textarea><label for="f-message">Votre message</label></div>
+      <button type="submit" class="pill solid" id="submit-btn">Envoyer le message →</button>
+      <p class="form-out" id="form-out" role="status"></p>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Awen Escoulan — Tous droits réservés</span>
+    <span class="script">awenzer</span>
+    <nav>
+      <a href="https://youtube.com/@awenzer" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://instagram.com/awnzer" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://linkedin.com/in/awen-escoulan" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="index.html">Le voyage</a>
+    </nav>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
