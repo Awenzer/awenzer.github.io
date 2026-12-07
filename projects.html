@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archive — Awen Escoulan</title>
+  <meta name="description" content="Archive complète des projets d'Awen Escoulan : œuvres personnelles et projets clients.">
+  <script>try{if(localStorage.getItem('cosmos')==='1')document.documentElement.classList.add('dark');}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>:root{--sky-a:#FADFD2;--sky-b:#EC9784}</style>
+</head>
+<body data-page="archive">
+
+  <div class="sky" aria-hidden="true"></div>
+  <canvas class="warp" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span>Voir</span></div>
+
+  <header class="nav">
+    <a href="index.html" class="nav-brand">Awen Escoulan</a>
+    <ul class="nav-links">
+      <li><a href="index.html#desert" data-i18n="nav.works">Œuvres</a></li>
+      <li><a href="index.html#foret" data-i18n="nav.clients">Clients</a></li>
+      <li><a href="index.html#profondeurs" data-i18n="nav.path">Parcours</a></li>
+      <li><a href="index.html#observatoire" data-i18n="nav.skills">Compétences</a></li>
+      <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+      <li class="sep"></li>
+      <li><a href="projects.html" class="active" data-i18n="nav.archive">Archive</a></li>
+    </ul>
+    <div class="toggles">
+      <button class="tg tg-cosmos" data-toggle="cosmos" aria-pressed="false" title="Mode Cosmos"><i></i><span>Cosmos</span></button>
+      <button class="tg tg-lang" data-toggle="lang" title="Langue / Language"><b data-l="fr">FR</b><b data-l="en">EN</b></button>
+    </div>
+    <button class="nav-burger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+  <div class="drawer">
+    <a href="index.html"><span class="num">0</span><span data-i18n="back">Le voyage</span></a>
+    <a href="index.html#desert"><span class="num">i</span><span data-i18n="nav.works">Œuvres</span></a>
+    <a href="index.html#foret"><span class="num">ii</span><span data-i18n="nav.clients">Clients</span></a>
+    <a href="index.html#profondeurs"><span class="num">iii</span><span data-i18n="nav.path">Parcours</span></a>
+    <a href="index.html#observatoire"><span class="num">iv</span><span data-i18n="nav.skills">Compétences</span></a>
+    <a href="contact.html"><span class="num">∞</span><span data-i18n="nav.contact">Contact</span></a>
+    <p class="drawer-foot">awen.escoulan@gmail.com · 06 49 89 21 73</p>
+  </div>
+
+  <section class="page-band" id="band">
+    <div class="band-text">
+      <span class="eyebrow" data-i18n="arch.eyebrow">Archive · 2022 — 2026 · tous les projets</span>
+      <h1 data-i18n="arch.title">Que voulez-<br>vous <em>voir</em>&nbsp;?</h1>
+      <p class="lead" data-i18n="arch.lead">Œuvres personnelles et projets clients — la liste complète.</p>
+    </div>
+  </section>
+
+  <main class="page-solid">
+    <div class="toolbar">
+      <div class="filters" id="filters"></div>
+      <div class="view-toggle">
+        <button data-view="list" class="active" data-i18n="view.list">Liste</button>
+        <button data-view="grid" data-i18n="view.grid">Grille</button>
+      </div>
+    </div>
+    <section class="archive">
+      <ol class="index-list" id="archive-list"></ol>
+      <div class="archive-grid is-hidden" id="archive-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span data-i18n="copy">© 2026 Awen Escoulan — Tous droits réservés</span>
+    <span></span>
+    <nav>
+      <a href="https://youtube.com/@awenzer" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://instagram.com/awnzer" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://linkedin.com/in/awen-escoulan" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="index.html" data-i18n="back">Le voyage</a>
+    </nav>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

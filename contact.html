@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Awen Escoulan</title>
+  <meta name="description" content="Contacter Awen Escoulan — collaboration créative, poste ou master en direction artistique.">
+  <script>try{if(localStorage.getItem('cosmos')==='1')document.documentElement.classList.add('dark');}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>:root{--sky-a:#FCEEEA;--sky-b:#F2C4CB} body{background:var(--paper)}</style>
+</head>
+<body data-page="contact">
+
+  <div class="sky" aria-hidden="true"></div>
+  <canvas class="warp" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span>Voir</span></div>
+
+  <header class="nav">
+    <a href="index.html" class="nav-brand">Awen Escoulan</a>
+    <ul class="nav-links">
+      <li><a href="index.html#desert" data-i18n="nav.works">Œuvres</a></li>
+      <li><a href="index.html#foret" data-i18n="nav.clients">Clients</a></li>
+      <li><a href="index.html#profondeurs" data-i18n="nav.path">Parcours</a></li>
+      <li><a href="index.html#observatoire" data-i18n="nav.skills">Compétences</a></li>
+      <li><a href="contact.html" class="active" data-i18n="nav.contact">Contact</a></li>
+      <li class="sep"></li>
+      <li><a href="projects.html" data-i18n="nav.archive">Archive</a></li>
+    </ul>
+    <div class="toggles">
+      <button class="tg tg-cosmos" data-toggle="cosmos" aria-pressed="false" title="Mode Cosmos"><i></i><span>Cosmos</span></button>
+      <button class="tg tg-lang" data-toggle="lang" title="Langue / Language"><b data-l="fr">FR</b><b data-l="en">EN</b></button>
+    </div>
+    <button class="nav-burger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+  <div class="drawer">
+    <a href="index.html"><span class="num">0</span><span data-i18n="back">Le voyage</span></a>
+    <a href="index.html#desert"><span class="num">i</span><span data-i18n="nav.works">Œuvres</span></a>
+    <a href="index.html#foret"><span class="num">ii</span><span data-i18n="nav.clients">Clients</span></a>
+    <a href="index.html#profondeurs"><span class="num">iii</span><span data-i18n="nav.path">Parcours</span></a>
+    <a href="index.html#observatoire"><span class="num">iv</span><span data-i18n="nav.skills">Compétences</span></a>
+    <a href="projects.html"><span class="num">—</span><span data-i18n="nav.archive">Archive</span></a>
+    <p class="drawer-foot">awen.escoulan@gmail.com · 06 49 89 21 73</p>
+  </div>
+
+  <section class="page-band" id="band">
+    <div class="band-text">
+      <span class="eyebrow" data-i18n="ct.eyebrow">Épilogue · Contact</span>
+      <h1 data-i18n="ct.title">Travaillons<br><em>ensemble</em>.</h1>
+      <p class="lead" data-i18n="ct.lead">Actuellement en <em>Master Motion Design à l'ICAN</em> et chargé de communication chez LGM Studio. Ouvert à toute collaboration créative.</p>
+    </div>
+  </section>
+
+  <main class="contact-wrap">
+    <div>
+      <dl class="contact-lines">
+        <div class="contact-line"><dt data-i18n="ct.email">Email</dt><dd><a href="mailto:awen.escoulan@gmail.com">awen.escoulan@gmail.com</a><small data-i18n="ct.reply">Réponse sous 48h</small></dd></div>
+        <div class="contact-line"><dt data-i18n="ct.phone">Téléphone</dt><dd><a href="tel:+33649892173">06 49 89 21 73</a><small data-i18n="ct.day">Disponible en journée</small></dd></div>
+        <div class="contact-line"><dt data-i18n="ct.place">Lieu</dt><dd>Paris · Bordeaux · Rennes<small data-i18n="ct.mob">Mobilité France</small></dd></div>
+        <div class="contact-line"><dt data-i18n="ct.status">Statut</dt><dd><span class="status" data-i18n="ct.avail">Ouvert aux collaborations</span><small data-i18n="ct.search">LGM Studio · Master Motion Design — ICAN</small></dd></div>
+        <div class="contact-line"><dt data-i18n="ct.social">Réseaux</dt><dd style="display:flex;gap:20px;flex-wrap:wrap">
+          <a href="https://youtube.com/@awenzer" target="_blank" rel="noopener">YouTube ↗</a>
+          <a href="https://instagram.com/awnzer" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="https://linkedin.com/in/awen-escoulan" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </dd></div>
+      </dl>
+      <p class="log" data-i18n="ct.log">
+        <i>whoami</i> — <b>Awen Escoulan · 21 ans · Créateur</b><br>
+        <i>skills</i> — <b>Vidéo · Motion · 3D · DA · Content</b><br>
+        <i>reach</i> — <b>awen.escoulan@gmail.com</b>
+      </p>
+    </div>
+
+    <!--
+      POUR ACTIVER L'ENVOI D'EMAILS :
+      1. Créez un compte gratuit sur https://formspree.io
+      2. Créez un formulaire et copiez votre endpoint (ex : https://formspree.io/f/xxxxxyyy)
+      3. Remplacez action="YOUR_FORMSPREE_ENDPOINT" ci-dessous par votre URL
+    -->
+    <form class="form" id="contact-form" action="YOUR_FORMSPREE_ENDPOINT" method="POST" novalidate>
+      <h2 data-i18n="ct.form">Un projet, une idée, <em>une planète</em>&nbsp;?</h2>
+      <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio">
+      <input type="hidden" name="_replyto" id="f-replyto">
+      <div class="field"><input type="text" id="f-name" name="nom" placeholder=" " autocomplete="name" required><label for="f-name" data-i18n="f.name">Votre nom</label></div>
+      <div class="field"><input type="email" id="f-email" name="email" placeholder=" " autocomplete="email" required><label for="f-email" data-i18n="f.email">Votre email</label></div>
+      <div class="field"><input type="text" id="f-subject" name="sujet" placeholder=" "><label for="f-subject" data-i18n="f.subject">Sujet — collaboration, stage, master…</label></div>
+      <div class="field"><textarea id="f-message" name="message" rows="4" placeholder=" " required></textarea><label for="f-message" data-i18n="f.msg">Votre message</label></div>
+      <button type="submit" class="pill solid" id="submit-btn" data-i18n="f.send">Envoyer le message →</button>
+      <p class="form-out" id="form-out" role="status"></p>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <span data-i18n="copy">© 2026 Awen Escoulan — Tous droits réservés</span>
+    <span></span>
+    <nav>
+      <a href="https://youtube.com/@awenzer" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://instagram.com/awnzer" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://linkedin.com/in/awen-escoulan" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="index.html" data-i18n="back">Le voyage</a>
+    </nav>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

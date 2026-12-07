@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Awen Escoulan — Direction artistique, vidéo, 3D</title>
+  <meta name="description" content="Portfolio d'Awen Escoulan (Awenzer) — directeur artistique, réalisateur et créateur de contenu. Vidéo, motion design, 3D.">
+  <script>try{if(localStorage.getItem('cosmos')==='1')document.documentElement.classList.add('dark');}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+  <!-- SCÈNE D'OUVERTURE : l'astronaute descend pendant que le site charge -->
+  <script>try{if(sessionStorage.getItem('skipIntro')==='1'||/^#p\//.test(location.hash)||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro');}catch(e){}</script>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="loader-planet"></div>
+    <div class="loader-astro"></div>
+    <p class="loader-name">Awen Escoulan</p>
+    <p class="loader-alt">ALT. <b>4 200</b> m</p>
+  </div>
+
+  <div class="sky" aria-hidden="true"></div>
+  <canvas class="warp" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span>Voir</span></div>
+
+  <!-- NAVIGATION -->
+  <header class="nav">
+    <a href="#prologue" class="nav-brand">Awen Escoulan</a>
+    <ul class="nav-links">
+      <li><a href="#desert" data-i18n="nav.works">Œuvres</a></li>
+      <li><a href="#foret" data-i18n="nav.clients">Clients</a></li>
+      <li><a href="#profondeurs" data-i18n="nav.path">Parcours</a></li>
+      <li><a href="#observatoire" data-i18n="nav.skills">Compétences</a></li>
+      <li><a href="#aube" data-i18n="nav.contact">Contact</a></li>
+      <li class="sep"></li>
+      <li><a href="projects.html" data-i18n="nav.archive">Archive</a></li>
+    </ul>
+    <div class="toggles">
+      <button class="tg tg-cosmos" data-toggle="cosmos" aria-pressed="false" title="Mode Cosmos"><i></i><span>Cosmos</span></button>
+      <button class="tg tg-lang" data-toggle="lang" title="Langue / Language"><b data-l="fr">FR</b><b data-l="en">EN</b></button>
+    </div>
+    <button class="nav-burger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+  <div class="drawer">
+    <a href="#prologue"><span class="num">0</span>Prologue</a>
+    <a href="#desert"><span class="num">i</span><span data-i18n="nav.works">Œuvres</span></a>
+    <a href="#foret"><span class="num">ii</span><span data-i18n="nav.clients">Clients</span></a>
+    <a href="#profondeurs"><span class="num">iii</span><span data-i18n="nav.path">Parcours</span></a>
+    <a href="#observatoire"><span class="num">iv</span><span data-i18n="nav.skills">Compétences</span></a>
+    <a href="#aube"><span class="num">∞</span><span data-i18n="nav.contact">Contact</span></a>
+    <a href="projects.html"><span class="num">—</span><span data-i18n="nav.archive">Archive</span></a>
+    <p class="drawer-foot">awen.escoulan@gmail.com · 06 49 89 21 73</p>
+  </div>
+
+  <!-- ═══════════════ LE MONDE ═══════════════ -->
+  <main class="world" id="world">
+    <div class="track" id="track">
+
+      <!-- ═══ PROLOGUE ═══ -->
+      <section class="zone" id="prologue" data-theme="white" data-seed="3">
+        <div class="zone-content">
+          <div class="panel p-hero">
+            <span class="eyebrow" data-i18n="hero.eyebrow">Portfolio · MMXXVI · Direction artistique</span>
+            <div class="planet-wrap"><div class="planet"></div></div>
+            <h1 class="hero-name">Awen Escoulan</h1>
+            <p class="hero-tag" data-i18n="hero.tag">Réalisateur, directeur artistique &amp; créateur de contenu<br>vidéo · motion design · 3D</p>
+          </div>
+
+          <div class="panel p-window">
+            <figure class="window">
+              <video autoplay muted loop playsinline preload="metadata" poster="images/hero/hero-bg.jpg">
+                <source src="images/hero/hero-bg.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <div class="manifesto">
+              <span class="eyebrow" data-i18n="man.label">Manifeste</span>
+              <p data-i18n="man.p1">Depuis plus de six ans, je transforme des albums, des jeux et des souvenirs en films — <em>des planètes</em> dans lesquelles on entre pour ressentir plutôt que pour comprendre.</p>
+              <p class="small" data-i18n="man.p2">Écriture, 3D, montage : je fais tout, seul, de la première ligne au dernier plan.</p>
+            </div>
+          </div>
+
+          <div class="panel p-about">
+            <figure class="arch-frame">
+              <img src="images/hero/portrait.jpg" alt="Awen Escoulan">
+              <figcaption class="eyebrow" data-i18n="about.caption">Awen · 21 ans</figcaption>
+            </figure>
+            <div class="sheet about-sheet">
+              <span class="eyebrow" data-i18n="about.label">À propos</span>
+              <h2 class="sheet-title" data-i18n="about.title">Storyteller <em>visuel</em></h2>
+              <p data-i18n="about.text">Créateur de contenu &amp; directeur artistique — vidéo, motion design, 3D. Des formats hybrides, entre storytelling, fiction et analyse culturelle.</p>
+              <dl class="facts-mini">
+                <dt data-i18n="about.alias">Alias</dt><dd>Awenzer</dd>
+                <dt data-i18n="about.mob">Mobilité</dt><dd>Paris · Bordeaux · Rennes</dd>
+                <dt data-i18n="about.mission">Aujourd'hui</dt><dd data-i18n="about.missionv">Master Motion Design à l'ICAN · chargé de communication chez LGM Studio</dd>
+              </dl>
+              <div class="stats">
+                <div><b data-count="7000">0</b><span data-i18n="stat.subs">abonnés YouTube</span></div>
+                <div><b data-count="400000">0</b><span data-i18n="stat.views">vues totales</span></div>
+                <div><b>6+</b><span data-i18n="stat.years">ans d'expérience</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ I. LE DÉSERT ROUGE — ŒUVRES PERSONNELLES ═══ -->
+      <section class="zone" id="desert" data-theme="red" data-seed="11">
+        <div class="zone-content">
+          <div class="panel p-title">
+            <span class="chapter-num" data-i18n="ch1">Chapitre I</span>
+            <h2 class="chapter-title" data-i18n="desert.title">Le désert<br><em>rouge</em></h2>
+            <span class="chapter-sub" data-i18n="desert.sub">Œuvres personnelles</span>
+            <p class="chapter-lead" data-i18n="desert.lead">Six films choisis parmi ceux que j'ai écrits, réalisés et montés seul pour ma chaîne YouTube <b>@awenzer</b>.</p>
+            <a class="link-line" href="projects.html#perso"><span data-i18n="desert.link">Toutes les œuvres</span> <span class="arrow">→</span></a>
+          </div>
+          <div class="easels" id="films"></div>
+        </div>
+      </section>
+
+      <!-- ═══ II. LA FORÊT — PROJETS CLIENTS ═══ -->
+      <section class="zone" id="foret" data-theme="green" data-seed="23">
+        <div class="zone-content">
+          <div class="panel p-title">
+            <span class="chapter-num" data-i18n="ch2">Chapitre II</span>
+            <h2 class="chapter-title" data-i18n="forest.title">La <em>forêt</em></h2>
+            <span class="chapter-sub" data-i18n="forest.sub">Projets clients</span>
+            <p class="chapter-lead" data-i18n="forest.lead">Commandes en entreprise et en freelance : campagnes vidéo, graphisme, montage et événementiel.</p>
+            <a class="link-line" href="projects.html#pro"><span data-i18n="forest.link">Tous les projets clients</span> <span class="arrow">→</span></a>
+          </div>
+          <div class="panel p-sign">
+            <div class="sheet">
+              <span class="eyebrow" data-i18n="lgm.eyebrow">Aujourd'hui · En poste</span>
+              <h3 class="sheet-title" data-i18n="lgm.title">Chargé de communication — <em>LGM Studio</em></h3>
+              <p data-i18n="lgm.text">Communication et création de contenus vidéo pour le groupe LGM, en parallèle de mon Master Motion Design à l'ICAN. Avant : alternance chez Galian (2025 — 2026).</p>
+              <p class="tools-line">Premiere Pro · Photoshop · After Effects · WordPress</p>
+            </div>
+          </div>
+          <div class="easels" id="clients"></div>
+        </div>
+      </section>
+
+      <!-- ═══ III. LES PROFONDEURS — PARCOURS ═══ -->
+      <section class="zone" id="profondeurs" data-theme="blue" data-seed="37">
+        <div class="zone-content">
+          <div class="panel p-title">
+            <span class="chapter-num" data-i18n="ch3">Chapitre III</span>
+            <h2 class="chapter-title" data-i18n="depths.title">Les <em>profondeurs</em></h2>
+            <span class="chapter-sub" data-i18n="depths.sub">Parcours</span>
+            <p class="chapter-lead" data-i18n="depths.lead">Expériences et formations — d'où je viens, ce que j'ai appris.</p>
+          </div>
+          <div class="panel p-sheet wide">
+            <div class="sheet">
+              <span class="eyebrow" data-i18n="exp.label">Expériences</span>
+              <ol class="timeline">
+                <li><span class="when" data-i18n="now">Aujourd'hui</span><div><h4><span data-i18n="exp1.h">Chargé de communication</span> <small>LGM Studio</small></h4><p data-i18n="exp0.p">Communication et création de contenus vidéo pour le groupe LGM.</p></div></li>
+                <li><span class="when">2025 — 26</span><div><h4><span data-i18n="exp1.h">Chargé de communication</span> <small data-i18n="exp1.s">Galian · Alternance</small></h4><p data-i18n="exp1.p">Réseaux sociaux, contenus vidéos &amp; photos, emailing, analyses et marketing.</p></div></li>
+                <li><span class="when">2020 — 26</span><div><h4><span data-i18n="exp2.h">Création de vidéos</span> <small>Awenzer · YouTube</small></h4><p data-i18n="exp2.p">Recherche, écriture, worldbuilding, tournage, 3D et 2D, montage et publication de documentaires et de fictions sur l'art. 7 000 abonnés, 400 000 vues.</p></div></li>
+                <li><span class="when">2024</span><div><h4><span data-i18n="exp3.h">Monteur vidéo</span> <small data-i18n="exp3.s">KRT Studios · Stage</small></h4><p data-i18n="exp3.p">Montage vidéo, cast de tournoi e-sport et enregistrement d'interviews.</p></div></li>
+                <li><span class="when">2023 — 24</span><div><h4><span data-i18n="exp3.h">Monteur vidéo</span> <small>Pull Boy · YouTube</small></h4><p data-i18n="exp4.p">Post-production complète de vidéos sportives.</p></div></li>
+                <li><span class="when">2024</span><div><h4><span data-i18n="exp5.h">Créateur de contenu</span> <small data-i18n="exp5.s">La Vision · Bénévole</small></h4><p data-i18n="exp5.p">Média rap — contacts et accès à des évènements.</p></div></li>
+              </ol>
+            </div>
+          </div>
+          <div class="panel p-sheet">
+            <div class="sheet">
+              <span class="eyebrow" data-i18n="edu.label">Formations</span>
+              <ol class="timeline">
+                <li><span class="when" data-i18n="now">Aujourd'hui</span><div><h4><span data-i18n="edu0.h">Master Motion Design</span> <span class="tag-now" data-i18n="edu0.tag">En cours</span></h4><p>ICAN</p></div></li>
+                <li><span class="when">2025 — 26</span><div><h4><span data-i18n="edu1.h">Master Direction Artistique</span> <span class="tag-stop" data-i18n="edu1.tag">Stoppé</span></h4><p>My Digital School · Rennes</p></div></li>
+                <li><span class="when">2022 — 25</span><div><h4 data-i18n="edu2.h">BUT Métiers du Multimédia &amp; de l'Internet</h4><p>IUT Lannion</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ IV. L'OBSERVATOIRE — COMPÉTENCES ═══ -->
+      <section class="zone" id="observatoire" data-theme="gold" data-seed="41">
+        <div class="zone-content">
+          <div class="panel p-title">
+            <span class="chapter-num" data-i18n="ch4">Chapitre IV</span>
+            <h2 class="chapter-title" data-i18n="obs.title">L'<em>observatoire</em></h2>
+            <span class="chapter-sub" data-i18n="obs.sub">Compétences</span>
+            <p class="chapter-lead" data-i18n="obs.lead">Les outils et les savoir-faire pour construire un monde.</p>
+          </div>
+          <div class="panel p-sheet">
+            <div class="sheet" id="hard-skills"><span class="eyebrow" data-i18n="skills.hard">Hard skills</span></div>
+          </div>
+          <div class="panel p-sheet">
+            <div class="sheet">
+              <span class="eyebrow" data-i18n="skills.soft">Soft skills</span>
+              <p class="soft" data-i18n="skills.softlist"><span>Créativité</span><span>Narration</span><span>Curiosité</span><span>Esprit critique</span><span>Autonomie</span><span>Persévérance</span><span>Rigueur</span><span>Adaptabilité</span><span>Gestion du temps</span></p>
+              <span class="eyebrow" style="margin-top:22px" data-i18n="skills.tools">Logiciels</span>
+              <ul class="tools">
+                <li><abbr>Pr</abbr>Premiere Pro</li><li><abbr>Ae</abbr>After Effects</li>
+                <li><abbr>Ps</abbr>Photoshop</li><li><abbr>Bl</abbr>Blender</li>
+                <li><abbr>Dv</abbr>DaVinci Resolve</li><li><abbr>Lr</abbr>Lightroom</li>
+                <li><abbr>Wp</abbr>WordPress</li><li><abbr>Sh</abbr>Shopify</li>
+              </ul>
+            </div>
+          </div>
+          <div class="panel p-sheet">
+            <div class="sheet">
+              <span class="eyebrow" data-i18n="pass.label">Passions</span>
+              <div class="passions">
+                <div><h5 data-i18n="pass.music">Musique</h5><p>Green Montana, Beach House — <a href="https://open.spotify.com/track/4jxX1SYeB6AQTOdtOwr2hg" target="_blank" rel="noopener" class="u">Obliger ↗</a></p></div>
+                <div><h5>Fiction</h5><p data-i18n="pass.fiction">Game of Thrones, lecture, jeux vidéo, cyberpunk</p></div>
+                <div><h5>Sport</h5><p data-i18n="pass.sport">Vélo, volley, course à pied</p></div>
+                <div><h5>Storytelling</h5><p data-i18n="pass.story">Raconter une histoire avec des visuels et du texte</p></div>
+              </div>
+              <div class="cv-block">
+                <span class="eyebrow" data-i18n="cv.label">Curriculum vitae</span>
+                <div class="cv-actions">
+                  <button class="pill solid" data-open-cv data-i18n="cv.view">Voir le CV</button>
+                  <a class="pill" href="CV-AWEN-ESCOULAN.pdf" download data-i18n="cv.dl">Télécharger ↓</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ ÉPILOGUE — L'AUBE ═══ -->
+      <section class="zone" id="aube" data-theme="dawn" data-seed="53">
+        <div class="zone-content">
+          <div class="panel p-coda">
+            <span class="chapter-num" data-i18n="ep">Épilogue</span>
+            <h2 class="chapter-title" data-i18n="aube.title">Travaillons<br><em>ensemble</em></h2>
+            <p class="chapter-lead" data-i18n="aube.lead">Actuellement en Master Motion Design à l'ICAN et chargé de communication chez LGM Studio. Ouvert à toute collaboration créative.</p>
+            <a class="coda-mail" href="mailto:awen.escoulan@gmail.com">awen.escoulan@gmail.com</a>
+            <div class="coda-row">
+              <a class="pill solid" href="contact.html" data-i18n="aube.write">Écrire un message →</a>
+              <a class="pill" href="tel:+33649892173">06 49 89 21 73</a>
+            </div>
+            <p class="coda-social">
+              <a href="https://youtube.com/@awenzer" target="_blank" rel="noopener">YouTube</a> ·
+              <a href="https://instagram.com/awnzer" target="_blank" rel="noopener">Instagram</a> ·
+              <a href="https://linkedin.com/in/awen-escoulan" target="_blank" rel="noopener">LinkedIn</a> ·
+              <a href="projects.html" data-i18n="nav.archive">Archive</a>
+            </p>
+            <p class="coda-copy" data-i18n="copy">© 2026 Awen Escoulan — Tous droits réservés</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- WARD, l'astronaute (aplats, couleurs du monde traversé) -->
+  <div class="ward" aria-hidden="true">
+    <svg class="tether" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M372 52 C 300 120, 180 160, 0 300" /></svg>
+    <svg class="astro" viewBox="0 0 90 160" width="70" height="124">
+      <g class="w-all">
+        <g class="w-arm w-arm-b" style="transform-origin:42px 48px">
+          <rect class="f-shade" x="37" y="45" width="10" height="27" rx="5"/>
+          <g class="w-fore" style="transform-origin:42px 70px">
+            <rect class="f-shade" x="37.5" y="68" width="9" height="23" rx="4.5"/>
+            <rect class="f-dark" x="36.5" y="88" width="11" height="9" rx="4"/>
+          </g>
+        </g>
+        <g class="w-leg w-leg-b" style="transform-origin:42px 92px">
+          <rect class="f-shade" x="35.5" y="88" width="13" height="33" rx="6"/>
+          <g class="w-shin" style="transform-origin:42px 120px">
+            <rect class="f-shade" x="36" y="118" width="12" height="30" rx="5"/>
+            <path class="f-dark" d="M34 144 h15 a7 7 0 0 1 7 7 v4 h-22 z"/>
+          </g>
+        </g>
+        <g class="w-torso">
+          <rect class="f-shade" x="17" y="40" width="19" height="48" rx="5"/>
+          <rect class="f-dark" x="20" y="47" width="13" height="4" rx="2" opacity=".35"/>
+          <rect class="f-dark" x="20" y="56" width="13" height="2" opacity=".25"/>
+          <path class="f-suit" d="M33 47 Q33 40 41 40 H54 Q61 40 61 48 L59 91 Q59 96 54 96 H38 Q34 96 34 91 Z"/>
+          <path class="f-shade" d="M33 47 Q33 40 41 40 H44 L41 96 H38 Q34 96 34 91 Z" opacity=".55"/>
+          <rect class="f-shade" x="48" y="58" width="11" height="13" rx="2"/>
+          <circle class="f-acc" cx="51.5" cy="62" r="1.5"/>
+          <rect class="f-shade" x="34" y="85" width="25" height="6" rx="2"/>
+          <circle class="f-acc" cx="41" cy="51" r="3.4"/>
+          <rect class="f-shade" x="37" y="33" width="21" height="9" rx="3"/>
+          <circle class="f-suit" cx="48" cy="21" r="16"/>
+          <path class="f-shade" d="M48 5 A16 16 0 0 0 48 37 A13 16 0 0 1 48 5 Z" opacity=".6"/>
+          <path class="f-visor" d="M49 9.5 A12.5 12.5 0 0 1 62.5 22.5 A12.5 12.5 0 0 1 51.5 33.5 Q45 29 45.5 21 Q46 13 49 9.5 Z"/>
+          <path d="M53.5 13.5 Q 58.5 15.5 60 20.5" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".55"/>
+        </g>
+        <g class="w-leg w-leg-f" style="transform-origin:50px 92px">
+          <rect class="f-suit" x="43.5" y="88" width="13" height="33" rx="6"/>
+          <rect class="f-shade" x="43.5" y="112" width="13" height="4" rx="2"/>
+          <g class="w-shin" style="transform-origin:50px 120px">
+            <rect class="f-suit" x="44" y="118" width="12" height="30" rx="5"/>
+            <path class="f-dark" d="M42 144 h15 a7 7 0 0 1 7 7 v4 h-22 z"/>
+          </g>
+        </g>
+        <g class="w-arm w-arm-f" style="transform-origin:47px 48px">
+          <rect class="f-suit" x="42" y="45" width="10.5" height="27" rx="5"/>
+          <g class="w-fore" style="transform-origin:47px 70px">
+            <rect class="f-suit" x="42.5" y="68" width="9.5" height="23" rx="4.5"/>
+            <rect class="f-dark" x="41.5" y="88" width="11.5" height="9" rx="4"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- FRISE -->
+  <nav class="hud" aria-label="Zones">
+    <div class="hud-bar"><i></i></div>
+    <a href="#prologue" data-zone>Prologue</a>
+    <a href="#desert" data-zone data-i18n="hud.1">I · Œuvres</a>
+    <a href="#foret" data-zone data-i18n="hud.2">II · Clients</a>
+    <a href="#profondeurs" data-zone data-i18n="hud.3">III · Parcours</a>
+    <a href="#observatoire" data-zone data-i18n="hud.4">IV · Compétences</a>
+    <a href="#aube" data-zone data-i18n="hud.5">Contact</a>
+  </nav>
+  <div class="hint" aria-hidden="true"><span data-i18n="hint">Défilez pour avancer</span><i>→</i></div>
+
+  <!-- CV -->
+  <div class="modal-cv" id="modal-cv" aria-hidden="true">
+    <div class="sheet-cv">
+      <div class="sheet-bar">
+        <span class="eyebrow">CV — Awen Escoulan.pdf</span>
+        <div style="display:flex;gap:18px;align-items:center">
+          <a class="link-line" href="CV-AWEN-ESCOULAN.pdf" download><span data-i18n="cv.dl2">Télécharger</span> <span class="arrow">↓</span></a>
+          <button class="link-line" data-close-cv data-i18n="close">Fermer ✕</button>
+        </div>
+      </div>
+      <iframe data-src="CV-AWEN-ESCOULAN.pdf" title="CV Awen Escoulan"></iframe>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
