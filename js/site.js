@@ -16,12 +16,12 @@
   function ytId(url) { var m = String(url || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; }
   function ytThumb(id, q) { return 'https://img.youtube.com/vi/' + id + '/' + (q || 'maxresdefault') + '.jpg'; }
   function cover(p) { return p.cover || (p.imgs && p.imgs[0]) || (p.photos && p.photos[0]) || (p.videoId ? ytThumb(p.videoId) : ''); }
-  function year(p) { return p.year || (p.meta && (p.meta['ANNÉE'] || p.meta['PÉRIODE'])) || ''; }
+  function year(p) { var m = p.meta || {}; return p.year || m["ANNÉE"] || m.YEAR || m["PÉRIODE"] || m.PERIOD || ""; }
   function kind(p) { return (p.meta && p.meta.TYPE) || ''; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function plain(html, n) { var t = String(html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); return n && t.length > n ? t.slice(0, n - 1) + '…' : t; }
   function img(src, alt, fb) { return src ? '<img src="' + esc(src) + '" alt="' + esc(alt || '') + '"' + (fb ? ' data-fallback="' + esc(fb) + '"' : '') + '>' : ''; }
-  var THEME = { youtube: 'red', shortfilm: 'green', galian: 'green', montage: 'blue', journalisme: 'blue' };
+  var THEME = { lgm: 'green', youtube: 'red', shortfilm: 'green', galian: 'green', montage: 'blue', journalisme: 'blue' };
   var DOT = { youtube: '#B23C3E', shortfilm: '#367F6B', galian: '#367F6B', montage: '#3C5E9C', journalisme: '#3C5E9C' };
   var CAT_LABEL = { youtube: 'YouTube', shortfilm: 'Shortfilm', galian: 'Galian', montage: 'Montage', journalisme: 'Journalisme', graphisme: 'Graphisme', autres: 'Autres' };
 
@@ -80,7 +80,7 @@
         if (!en[0].isIntersecting) return;
         o.disconnect();
         var end = +el.dataset.count, t0 = performance.now();
-        (function tick(t) { var k = Math.min(1, (t - t0) / 2200); k = 1 - Math.pow(1 - k, 4); el.textContent = Math.round(end * k).toLocaleString('fr-FR'); if (k < 1) requestAnimationFrame(tick); })(t0);
+        (function tick(t) { var k = Math.min(1, (t - t0) / 2200); k = 1 - Math.pow(1 - k, 4); el.textContent = Math.round(end * k).toLocaleString(document.documentElement.lang === "en" ? "en-GB" : "fr-FR"); if (k < 1) requestAnimationFrame(tick); })(t0);
       }, { threshold: .4 });
       o.observe(el);
     });
@@ -89,74 +89,75 @@
   /* =========================================================
      COMPOSANTS
      ========================================================= */
+  var I = window.I18N || { T: function (s) { return s; }, P: function (k) { return D[k]; }, lang: 'fr' };
+  var T = I.T;
+  function G(key) { return I.P(key); }
+  /* un seul axe de classement : œuvres personnelles / projets clients */
+  function group(cat) { return cat === 'youtube' || cat === 'shortfilm' ? 'perso' : 'pro'; }
   function kindLabel(p) {
-    if (p.photos) return 'Galerie · ' + p.photos.length;
-    if (p.links) return (ytId(p.links[0].url) ? 'Épisodes · ' : 'Publications · ') + p.links.length;
+    if (p.photos) return T('Galerie') + ' · ' + p.photos.length;
+    if (p.links) return T(ytId(p.links[0].url) ? 'Épisodes' : 'Publications') + ' · ' + p.links.length;
     return '';
   }
-  function easel(key, size, i, withDesc) {
-    var p = D[key]; if (!p) return '';
+  function easel(key, size, i) {
+    var p = G(key); if (!p) return '';
     var h = [5, 12, 7, 15, 4, 10, 13, 6, 9, 14, 5, 11][i % 12];
     var fb = p.videoId ? ytThumb(p.videoId) : '';
     var k = kindLabel(p);
-    return '<article class="easel ' + size + '" data-open="' + key + '" data-cursor="' + (p.videoId ? 'Lire' : 'Voir') + '" style="--h:' + h + 'vh">' +
+    return '<article class="easel ' + size + '" data-open="' + key + '" data-cursor="' + T(p.videoId ? 'Lire' : 'Voir') + '" style="--h:' + h + 'vh">' +
       '<div class="sign"><div class="sign-media">' + img(cover(p), p.title, fb) +
-        (p.views ? '<span class="badge">▶ ' + esc(p.views) + ' vues</span>' : '') +
+        (p.views ? '<span class="badge">▶ ' + esc(p.views) + ' ' + T('vues') + '</span>' : '') +
         (k ? '<span class="kind">' + esc(k) + '</span>' : '') +
         (p.videoId && size !== 'portrait' ? '<span class="play"></span>' : '') + '</div>' +
-        '<div class="sign-cap"><div class="row"><h3 class="sign-title">' + esc(p.title) + '</h3><span class="num">' + pad(i + 1) + '</span></div>' +
-        '<p class="sign-sub">' + esc([year(p), kind(p)].filter(Boolean).join(' · ')) + '</p>' +
-        (withDesc ? '<p class="desc">' + esc(plain(p.desc, 120)) + '</p>' : '') + '</div></div>' +
+        '<div class="sign-cap"><h3 class="sign-title">' + esc(p.title) + '</h3>' +
+        '<p class="sign-sub">' + esc([kind(p), year(p)].filter(Boolean).join(' · ')) + '</p></div></div>' +
       '<div class="post"><i></i><i></i></div><div class="base"></div></article>';
   }
   function signpost(title, sub) {
-    return '<div class="signpost"><div class="plank">' + title + (sub ? '<small>' + sub + '</small>' : '') + '</div><div class="pole"></div></div>';
+    return '<div class="signpost"><div class="plank">' + esc(title) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div><div class="pole"></div></div>';
   }
+  function client(p) { var m = p.meta || {}; return m.CLIENT || m.SUJET || m.SUBJECT || m.ENTREPRISE || m.COMPANY || m['MÉDIA'] || m.MEDIA || m.ARTISTE || m.ARTIST || 'Awenzer'; }
   function row(key, i) {
-    var p = D[key]; if (!p) return '';
-    var client = (p.meta && (p.meta.CLIENT || p.meta.SUJET || p.meta.ENTREPRISE || p.meta['MÉDIA'] || p.meta.ARTISTE || p.meta.PLATEFORME)) || '';
-    return '<li class="index-row" data-open="' + key + '" data-cat="' + p.cat + '" data-preview="' + esc(cover(p)) + '">' +
+    var p = G(key); if (!p) return '';
+    var g = group(p.cat);
+    return '<li class="index-row" data-open="' + key + '" data-group="' + g + '" data-preview="' + esc(cover(p)) + '">' +
       '<span class="num">' + pad(i + 1) + '</span>' +
-      '<span class="r-title"><span class="dot" style="background:' + (DOT[p.cat] || '#999') + '"></span>' + esc(p.title) + '</span>' +
-      '<span class="r-hide muted">' + esc(CAT_LABEL[p.cat] + ' — ' + kind(p)) + '</span>' +
-      '<span class="r-hide muted">' + esc(client) + '</span>' +
+      '<span class="r-title"><span class="dot dot-' + g + '"></span>' + esc(p.title) + '</span>' +
+      '<span class="r-hide muted">' + esc(kind(p)) + '</span>' +
+      '<span class="r-hide muted">' + esc(client(p)) + '</span>' +
       '<span class="r-hide eyebrow">' + esc(year(p)) + '</span>' +
       '<span class="r-arrow">→</span></li>';
   }
   function card(key) {
-    var p = D[key]; if (!p) return '';
-    return '<article class="card rv" data-open="' + key + '" data-cat="' + p.cat + '" data-cursor="' + (p.videoId ? 'Lire' : 'Voir') + '">' +
+    var p = G(key); if (!p) return '';
+    return '<article class="card rv" data-open="' + key + '" data-group="' + group(p.cat) + '" data-cursor="' + T(p.videoId ? 'Lire' : 'Voir') + '">' +
       '<div class="card-media">' + img(cover(p), p.title, p.videoId ? ytThumb(p.videoId) : '') + (kindLabel(p) ? '<span class="kind">' + esc(kindLabel(p)) + '</span>' : '') + (p.videoId ? '<span class="play"></span>' : '') + '</div>' +
-      '<div class="card-meta"><h3 class="card-title">' + esc(p.title) + '</h3><span class="eyebrow">' + esc(year(p)) + '</span></div></article>';
+      '<div class="card-meta"><h3 class="card-title">' + esc(p.title) + '</h3><span class="eyebrow">' + esc(year(p)) + '</span></div>' +
+      '<p class="muted">' + esc(kind(p)) + '</p></article>';
   }
 
   /* =========================================================
-     ACCUEIL — remplissage des zones
+     ACCUEIL — une sélection resserrée (le reste est dans l'archive)
      ========================================================= */
-  var FILMS = ['docGreenzer', 'docVald', 'docPretty', 'doc8songs', 'docSkyrim', 'docJolagreen', 'docBabysolo', 'docCAS', 'docDepression', 'docGreenzer2', 'docSCH', 'docMaes'];
-  var GALIAN = [
-    ['Vidéos', '6 projets', ['galianOctobreRose', 'galianSpecialiste', 'galianLevee', 'galianNoel', 'galianBosch', 'galianSAV'], 'land'],
-    ['Réseaux sociaux', 'Instagram', ['galianShorts', 'galianPosts'], 'land'],
-    ['Photo & graphisme', '3 galeries', ['galianPhotos', 'galianCinema', 'galianAffiches'], 'portrait']
-  ];
+  var PERSO = ['docGreenzer', 'docVald', 'docGreenzer2', 'docSkyrim', 'docCAS', 'editGreenMontana'];
+  var PRO_LGM = ['lgmEcoperf'];
+  var PRO_GALIAN = ['galianOctobreRose', 'galianSpecialiste', 'galianCinema'];
+  var PRO_FREE = ['krt', 'pullboy'];
   function buildHome() {
-    var f = $('#films'); if (f) f.innerHTML = FILMS.map(function (k, i) { return easel(k, 'portrait', i); }).join('');
-    var s = $('#shorts'); if (s) s.innerHTML = signpost('Shortfilms', 'Edits & cinématiques') + ['editGreenMontana', 'shortfilmCAS'].map(function (k, i) { return easel(k, 'big', i + 3, true); }).join('');
-    var g = $('#galian');
-    if (g) {
-      var n = 0;
-      g.innerHTML = GALIAN.map(function (gr) { return signpost(gr[0], gr[1]) + gr[2].map(function (k) { return easel(k, gr[3], n++); }).join(''); }).join('');
-    }
-    var m = $('#montage'); if (m) m.innerHTML = ['pullboy', 'krt', 'laVision'].map(function (k, i) { return easel(k, 'big', i * 2 + 1, true); }).join('');
+    var f = $('#films'); if (f) f.innerHTML = PERSO.map(function (k, i) { return easel(k, 'portrait', i); }).join('');
+    var c = $('#clients');
+    if (c) c.innerHTML =
+      signpost('LGM Studio', T('En poste')) + PRO_LGM.map(function (k, i) { return easel(k, 'portrait', i + 1); }).join('') +
+      signpost('Galian', T('Alternance · Paris')) + PRO_GALIAN.map(function (k, i) { return easel(k, 'land', i + 2); }).join('') +
+      signpost('Freelance', T('Freelance & stage')) + PRO_FREE.map(function (k, i) { return easel(k, 'land', i + 6); }).join('');
 
     var hs = $('#hard-skills');
     if (hs) {
       var skills = [['Création de contenu', 96], ['Réalisation vidéo', 95], ['Montage vidéo', 92], ['Écriture de script', 88], ['Direction artistique', 88], ['Stratégie contenu digital', 78], ['Motion design', 60], ['Modélisation 3D', 60], ['Colorimétrie', 60], ['Sound design', null]];
       hs.insertAdjacentHTML('beforeend', skills.map(function (k) {
-        return '<div class="skill"><div class="skill-top"><span class="skill-name">' + k[0] + '</span><span class="num">' + (k[1] ? k[1] + '%' : '—') + '</span></div>' + (k[1] ? '<div class="skill-bar"><i style="--v:' + k[1] + '%"></i></div>' : '') + '</div>';
+        return '<div class="skill"><div class="skill-top"><span class="skill-name">' + T(k[0]) + '</span><span class="num">' + (k[1] ? k[1] + '%' : '—') + '</span></div>' + (k[1] ? '<div class="skill-bar"><i style="--v:' + k[1] + '%"></i></div>' : '') + '</div>';
       }).join(''));
     }
-    // les légendes prennent la largeur de l'image
     var css = document.createElement('style');
     css.textContent = '.easel .sign{width:min-content}';
     document.head.appendChild(css);
@@ -165,29 +166,29 @@
   }
 
   /* =========================================================
-     ARCHIVE
+     ARCHIVE — tout, classé en deux familles
      ========================================================= */
   var ARCHIVE_ORDER = Object.keys(D).filter(function (k) { var p = D[k]; return p.title && ['apropos', 'graphisme', 'autres'].indexOf(p.cat) === -1 && k !== 'galianSocial'; });
+  (function () { var i = ARCHIVE_ORDER.indexOf('lgmEcoperf'); if (i < 0) return; ARCHIVE_ORDER.splice(i, 1); var at = ARCHIVE_ORDER.indexOf('galianOctobreRose'); ARCHIVE_ORDER.splice(at < 0 ? ARCHIVE_ORDER.length : at, 0, 'lgmEcoperf'); })();
   function buildArchive() {
     if (W.band) W.band($('#band'), 'red', 7);
     var list = $('#archive-list'), grid = $('#archive-grid'), filters = $('#filters');
     if (!list) return;
-    var cats = ['youtube', 'shortfilm', 'galian', 'montage', 'journalisme'];
-    var counts = {}; ARCHIVE_ORDER.forEach(function (k) { counts[D[k].cat] = (counts[D[k].cat] || 0) + 1; });
-    filters.innerHTML = '<button class="filter active" data-f="all">Tout<sup>' + ARCHIVE_ORDER.length + '</sup></button>' +
-      cats.map(function (c) { return '<button class="filter" data-f="' + c + '">' + CAT_LABEL[c] + '<sup>' + (counts[c] || 0) + '</sup></button>'; }).join('') +
-      '<button class="filter" disabled title="Bientôt disponible">Graphisme — bientôt</button><button class="filter" disabled title="Bientôt disponible">Autres — bientôt</button>';
+    var groups = [['perso', 'Œuvres personnelles'], ['pro', 'Projets clients']];
+    var counts = { perso: 0, pro: 0 }; ARCHIVE_ORDER.forEach(function (k) { counts[group(D[k].cat)]++; });
+    filters.innerHTML = '<button class="filter active" data-f="all">' + T('Tout') + '<sup>' + ARCHIVE_ORDER.length + '</sup></button>' +
+      groups.map(function (g) { return '<button class="filter" data-f="' + g[0] + '"><span class="dot dot-' + g[0] + '"></span>' + T(g[1]) + '<sup>' + counts[g[0]] + '</sup></button>'; }).join('');
     list.innerHTML = ARCHIVE_ORDER.map(row).join('');
     grid.innerHTML = ARCHIVE_ORDER.map(card).join('');
     bindPreview(list);
     function apply(f) {
       $$('.filter', filters).forEach(function (b) { b.classList.toggle('active', b.dataset.f === f); });
       var n = 0;
-      $$('[data-cat]', list).concat($$('[data-cat]', grid)).forEach(function (el) { el.classList.toggle('is-hidden', !(f === 'all' || el.dataset.cat === f)); });
+      $$('[data-group]', list).concat($$('[data-group]', grid)).forEach(function (el) { el.classList.toggle('is-hidden', !(f === 'all' || el.dataset.group === f)); });
       $$('.index-row:not(.is-hidden) .num', list).forEach(function (s) { s.textContent = pad(++n); });
       $$('.card', grid).forEach(function (c) { c.classList.add('in'); });
     }
-    filters.addEventListener('click', function (e) { var b = e.target.closest('.filter'); if (b && !b.disabled) { apply(b.dataset.f); try { history.replaceState(null, '', '#' + b.dataset.f); } catch (_) {} } });
+    filters.addEventListener('click', function (e) { var b = e.target.closest('.filter'); if (b) { apply(b.dataset.f); try { history.replaceState(null, '', '#' + b.dataset.f); } catch (_) {} } });
     $$('.view-toggle button').forEach(function (b) {
       b.addEventListener('click', function () {
         $$('.view-toggle button').forEach(function (x) { x.classList.toggle('active', x === b); });
@@ -199,19 +200,24 @@
     });
     var v = 'list'; try { v = localStorage.getItem('archiveView') || 'list'; } catch (_) {}
     var vb = $('.view-toggle [data-view="' + v + '"]'); if (vb) vb.click();
-    var h = location.hash.slice(1); if (cats.indexOf(h) > -1) apply(h);
+    var h = location.hash.slice(1); if (h === 'perso' || h === 'pro') apply(h);
   }
 
   /* =========================================================
      PROJET — le monde s'ouvre : une stèle sort du sol,
      un gardien de la zone présente le projet
      ========================================================= */
-  var GUIDE = { youtube: 'gardien', shortfilm: 'cerf', galian: 'cerf', montage: 'raie', journalisme: 'raie' };
-  var SAY = {
-    gardien: function (t, s) { return 'Halte, voyageur. Sous ce sable dort « ' + t + ' ». ' + s; },
-    cerf: function (t, s) { return 'Approche doucement… Voici « ' + t + ' ». ' + s; },
-    raie: function (t, s) { return 'Des profondeurs remonte « ' + t + ' ». ' + s; },
-    lanterne: function (t, s) { return 'Regarde : « ' + t + ' ». ' + s; }
+  var GUIDE = { lgm: 'cerf', youtube: 'gardien', shortfilm: 'cerf', galian: 'cerf', montage: 'raie', journalisme: 'raie' };
+  var SAY = I.lang === "en" ? {
+    gardien: function (t, s) { return "Halt, traveller. Beneath this sand sleeps \u201c" + t + "\u201d. " + s; },
+    cerf: function (t, s) { return "Come closer, gently\u2026 Here is \u201c" + t + "\u201d. " + s; },
+    raie: function (t, s) { return "From the depths rises \u201c" + t + "\u201d. " + s; },
+    lanterne: function (t, s) { return "Look: \u201c" + t + "\u201d. " + s; }
+  } : {
+    gardien: function (t, s) { return "Halte, voyageur. Sous ce sable dort \u00ab " + t + " \u00bb. " + s; },
+    cerf: function (t, s) { return "Approche doucement\u2026 Voici \u00ab " + t + " \u00bb. " + s; },
+    raie: function (t, s) { return "Des profondeurs remonte \u00ab " + t + " \u00bb. " + s; },
+    lanterne: function (t, s) { return "Regarde : \u00ab " + t + " \u00bb. " + s; }
   };
   var dossier = document.createElement('div');
   dossier.className = 'stage';
@@ -219,14 +225,14 @@
     '<div class="stage-bg" id="stage-bg"></div><div class="stage-veil" data-close></div><div class="stage-glow"></div>' +
     '<div class="guide"><div class="bubble" id="bubble"><span class="bubble-name" id="bubble-name"></span><p class="bubble-text" id="bubble-text"></p></div><div class="guide-body" id="guide-body"></div></div>' +
     '<article class="stele" role="dialog" aria-modal="true" aria-label="Projet">' +
-      '<div class="stele-bar"><button class="stele-close" data-close>← Reprendre la route</button><span class="eyebrow" id="dossier-pos"></span>' +
-      '<div class="dossier-nav"><button data-step="-1" aria-label="Projet précédent">←</button><button data-step="1" aria-label="Projet suivant">→</button></div></div>' +
+      '<div class="stele-bar"><button class="stele-close" data-close>' + T('← Reprendre la route') + '</button><span class="eyebrow" id="dossier-pos"></span>' +
+      '<div class="dossier-nav"><button data-step="-1" aria-label="' + T('Projet précédent') + '">←</button><button data-step="1" aria-label="' + T('Projet suivant') + '">→</button></div></div>' +
       '<div class="stele-scroll" id="dossier-content"></div></article>';
   document.body.appendChild(dossier);
   var content = $('#dossier-content', dossier);
   var sequence = [], currentKey = null, lastFocus = null, dImgs = [], typeT = null, guideKind = null;
 
-  function player(id, poster) { return '<div class="player" data-yt="' + id + '" data-cursor="Lire">' + img(poster || ytThumb(id), '', ytThumb(id)) + '<span class="play"></span></div>'; }
+  function player(id, poster) { return '<div class="player" data-yt="' + id + '" data-cursor="' + T('Lire') + '">' + img(poster || ytThumb(id), '', ytThumb(id)) + '<span class="play"></span></div>'; }
   function playIn(el, id) {
     el.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1" title="Lecteur vidéo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     el.removeAttribute('data-cursor'); if (cursor) cursor.classList.remove('big');
@@ -235,7 +241,7 @@
     var snip = plain(p.desc, 400).split(/(?<=[.!?])\s/)[0] || '';
     if (snip.length > 190) snip = snip.slice(0, 186) + '…';
     var txt = (SAY[kind] || SAY.lanterne)(p.title, snip), el = $('#bubble-text', dossier), i = 0;
-    $('#bubble-name', dossier).textContent = (W.ENTITY_NAMES && W.ENTITY_NAMES[kind]) || '';
+    $('#bubble-name', dossier).textContent = T((W.ENTITY_NAMES && W.ENTITY_NAMES[kind]) || "") || '';
     el.textContent = ''; el._full = txt;
     clearInterval(typeT);
     setTimeout(function () {
@@ -244,32 +250,34 @@
   }
 
   function renderDossier(key) {
-    var p = D[key]; if (!p) return;
+    var p = G(key); if (!p) return;
     var yLinks = (p.links || []).filter(function (l) { return ytId(l.url); });
     var oLinks = (p.links || []).filter(function (l) { return !ytId(l.url); });
     var ext = p.link || (yLinks[0] && yLinks[0].url);
-    var h = '<header class="stele-head"><span class="eyebrow">' + esc(p.tag || CAT_LABEL[p.cat]) + '</span><h2>' + esc(p.title) + '</h2>' +
-      (ext ? '<a class="pill" href="' + esc(ext) + '" target="_blank" rel="noopener">Voir sur YouTube ↗</a>' : '') + '</header>';
+    var h = '<header class="stele-head"><span class="eyebrow">' + esc(p.tag || "") + '</span><h2>' + esc(p.title) + '</h2>' +
+      (ext ? '<a class="pill" href="' + esc(ext) + '" target="_blank" rel="noopener">' + T(ytId(ext) ? 'Voir sur YouTube ↗' : 'Voir la vidéo ↗') + '</a>' : '') + '</header>';
 
-    if (p.videoId) h += player(p.videoId, p.cat === 'youtube' ? null : (p.cover && p.cover.indexOf('http') !== 0 ? p.cover : null));
+    var lc = cover(p);
+    if (p.videoId) h += player(p.videoId, lc && lc.indexOf('http') !== 0 ? lc : null);
     else if (yLinks.length) h += '<div id="ep-player">' + player(ytId(yLinks[0].url), p.cover) + '</div>';
+    else if (p.vertical && p.link) h += '<a class="cover-still vertical" href="' + esc(p.link) + '" target="_blank" rel="noopener" data-cursor="' + T('Lire') + '">' + img(lc, p.title) + '<span class="play"></span></a>';
     else if (cover(p) && !p.photos) h += '<div class="cover-still">' + img(cover(p), p.title) + '</div>';
 
     var facts = '';
     if (p.meta) Object.keys(p.meta).forEach(function (k) { facts += '<dt>' + esc(k.toLowerCase()) + '</dt><dd>' + esc(p.meta[k]) + '</dd>'; });
-    if (p.views) facts += '<dt>vues</dt><dd>' + esc(p.views) + '</dd>';
+    if (p.views) facts += '<dt>' + T('vues') + '</dt><dd>' + esc(p.views) + '</dd>';
     h += '<div class="dossier-body"><aside class="dossier-side"><dl class="facts">' + facts + '</dl>' +
-      (p.skills ? '<div class="side-block"><span class="eyebrow">Compétences mobilisées</span><div class="chips">' + p.skills.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</div></div>' : '') +
-      (p.tools ? '<div class="side-block"><span class="eyebrow">Outils</span><div class="chips">' + p.tools.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</div></div>' : '') +
+      (p.skills ? '<div class="side-block"><span class="eyebrow">' + T('Compétences mobilisées') + '</span><div class="chips">' + p.skills.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</div></div>' : '') +
+      (p.tools ? '<div class="side-block"><span class="eyebrow">' + T('Outils') + '</span><div class="chips">' + p.tools.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</div></div>' : '') +
       '</aside><div class="dossier-text">' + (p.desc || '') + '</div></div>';
 
     if (p.imgs && p.imgs.length > 1) h += '<div class="stills">' + p.imgs.map(function (s, i) { return '<figure data-lb="' + i + '">' + img(s, p.title) + '</figure>'; }).join('') + '</div>';
-    if (p.photos) h += '<div class="episodes"><span class="eyebrow">Galerie — ' + p.photos.length + ' images</span><div class="masonry">' + p.photos.map(function (s, i) { return '<figure data-lb="' + i + '">' + img(s, p.title) + '</figure>'; }).join('') + '</div></div>';
-    if (yLinks.length > 1) h += '<div class="episodes"><span class="eyebrow">' + yLinks.length + ' vidéos</span><div class="episodes-grid">' + yLinks.map(function (l, i) { var id = ytId(l.url); return '<div class="ep' + (i === 0 ? ' current' : '') + '" data-ep="' + id + '"><div class="ep-media">' + img(ytThumb(id, 'mqdefault'), l.label) + '<span class="play"></span></div><p>' + esc(l.label) + '</p></div>'; }).join('') + '</div></div>';
-    if (oLinks.length) h += '<div class="episodes"><span class="eyebrow">' + oLinks.length + ' publications · Instagram</span><ul class="links-list">' + oLinks.map(function (l, i) { return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '<span>' + pad(i + 1) + ' ↗</span></a></li>'; }).join('') + '</ul></div>';
+    if (p.photos) h += '<div class="episodes"><span class="eyebrow">' + T('Galerie') + ' — ' + p.photos.length + ' ' + T('images') + '</span><div class="masonry">' + p.photos.map(function (s, i) { return '<figure data-lb="' + i + '">' + img(s, p.title) + '</figure>'; }).join('') + '</div></div>';
+    if (yLinks.length > 1) h += '<div class="episodes"><span class="eyebrow">' + yLinks.length + ' ' + T('vidéos') + '</span><div class="episodes-grid">' + yLinks.map(function (l, i) { var id = ytId(l.url); return '<div class="ep' + (i === 0 ? ' current' : '') + '" data-ep="' + id + '"><div class="ep-media">' + img(ytThumb(id, 'mqdefault'), l.label) + '<span class="play"></span></div><p>' + esc(l.label) + '</p></div>'; }).join('') + '</div></div>';
+    if (oLinks.length) h += '<div class="episodes"><span class="eyebrow">' + oLinks.length + ' ' + T('publications · Instagram') + '</span><ul class="links-list">' + oLinks.map(function (l, i) { return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '<span>' + pad(i + 1) + ' ↗</span></a></li>'; }).join('') + '</ul></div>';
 
     var i = sequence.indexOf(key), nk = sequence[(i + 1) % sequence.length];
-    if (nk && nk !== key) h += '<a class="dossier-next" data-goto="' + nk + '"><span class="eyebrow">Projet suivant</span><p>' + esc(D[nk].title) + ' →</p></a>';
+    if (nk && nk !== key) h += '<a class="dossier-next" data-goto="' + nk + '"><span class="eyebrow">' + T('Projet suivant') + '</span><p>' + esc(G(nk).title) + ' →</p></a>';
 
     content.innerHTML = h;
     content.scrollTop = 0;
@@ -291,10 +299,10 @@
     if (page !== 'home' && W.band) {
       var th = THEME[p.cat] || 'white', bg = $('#stage-bg', dossier);
       W.band(bg, th, (key.length * 7) % 50 + 1);
-      if (W.PAL && W.PAL[th]) bg.style.background = 'linear-gradient(180deg,' + W.PAL[th].sky[0] + ' 20%,' + W.PAL[th].sky[1] + ')';
+      var skx = document.documentElement.classList.contains("dark") && W.NIGHT ? W.NIGHT[th] : W.PAL[th].sky; bg.style.background = "linear-gradient(180deg," + skx[0] + " 20%," + skx[1] + ")";
     }
     setTimeout(function () {
-      $$('.masonry', content).forEach(function (m) { if (!m.querySelector('img')) m.outerHTML = '<p class="empty-note">Les visuels arrivent bientôt.</p>'; });
+      $$('.masonry', content).forEach(function (m) { if (!m.querySelector('img')) m.outerHTML = '<p class="empty-note">' + T('Les visuels arrivent bientôt.') + '</p>'; });
     }, 1500);
   }
 
@@ -406,16 +414,16 @@
       e.preventDefault();
       var name = $('#f-name').value.trim(), email = $('#f-email').value.trim(), msg = $('#f-message').value.trim();
       $('#f-replyto').value = email;
-      if (!name || !email || !msg) return show('Merci de remplir votre nom, votre email et votre message.');
+      if (!name || !email || !msg) return show(T('Merci de remplir votre nom, votre email et votre message.'));
       var action = form.getAttribute('action');
-      if (!action || action === 'YOUR_FORMSPREE_ENDPOINT') return show('Formulaire en mode démo — il n\'est pas encore relié à Formspree.\nEn attendant, écrivez directement à awen.escoulan@gmail.com.\nMerci ' + name + ' !');
-      btn.disabled = true; btn.textContent = 'Envoi en cours…';
+      if (!action || action === 'YOUR_FORMSPREE_ENDPOINT') return show(I.lang === "en" ? "Demo mode \u2014 this form is not connected to Formspree yet.\nMeanwhile, write directly to awen.escoulan@gmail.com.\nThank you " + name + "!" : "Formulaire en mode d\u00e9mo \u2014 il n\u2019est pas encore reli\u00e9 \u00e0 Formspree.\nEn attendant, \u00e9crivez directement \u00e0 awen.escoulan@gmail.com.\nMerci " + name + " !");
+      btn.disabled = true; btn.textContent = T('Envoi en cours…');
       fetch(action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (r) {
-          if (r.ok) { show('Message bien reçu, merci ' + name + '.\nRéponse sous 48h.'); form.reset(); btn.textContent = 'Message envoyé ✓'; }
+          if (r.ok) { show(I.lang === "en" ? "Message received, thank you " + name + ".\nReply within 48h." : "Message bien re\u00e7u, merci " + name + ".\nR\u00e9ponse sous 48h."); form.reset(); btn.textContent = T('Message envoyé ✓'); }
           else return r.json().then(function (j) { throw new Error(j.error || 'Échec de l\'envoi'); });
         })
-        .catch(function (err) { show('Erreur : ' + (err.message || 'vérifiez votre connexion') + '. Réessayez ou écrivez à awen.escoulan@gmail.com.'); btn.disabled = false; btn.textContent = 'Envoyer le message →'; });
+        .catch(function (err) { show('Erreur : ' + (err.message || 'vérifiez votre connexion') + '. Réessayez ou écrivez à awen.escoulan@gmail.com.'); btn.disabled = false; btn.textContent = T('Envoyer le message →'); });
     });
   }
 

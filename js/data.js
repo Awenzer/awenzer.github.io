@@ -1185,3 +1185,17 @@ window.projectsData = {
     "cover": "images/projets/projet-galian.jpg"
   }
 };
+
+/* ─── LGM STUDIO ─── */
+window.projectsData.lgmEcoperf = {
+  cat: 'lgm',
+  cover: 'images/lgm/parlons-innovation.jpg',
+  vertical: true,
+  tag: 'LGM STUDIO · SÉRIE VIDÉO · INTERVIEW · 2026',
+  title: 'Parlons innovation — Écoperformance',
+  desc: `Premier épisode de « Parlons innovation », la série vidéo du groupe LGM qui donne la parole à ses experts. <strong>Dans cet épisode, Leila Chaib, responsable de l'axe Innovation Performance environnementale, explique comment LGM aide les industriels à faire de l'écoperformance un avantage compétitif</strong> : conformité réglementaire, analyses de cycle de vie, sécurisation des projets.<br><br>Le format est pensé pour LinkedIn : une vidéo verticale de 3 minutes construite autour d'une interview face caméra, rythmée par des sous-titres dynamiques et un habillage en <strong>motion design</strong> qui illustre les notions clés (le cycle de vie du produit : conception, fabrication, utilisation).<br><br><strong>Projet réalisé seul, de A à Z, chez LGM Studio</strong> : préparation de l'interview, tournage, montage, sous-titrage et motion design.`,
+  link: 'https://www.linkedin.com/posts/parlons-innovation-%C3%A9pisode-1-%C3%A9coperformance-ugcPost-7531303696068968448-ZxeF/',
+  meta: { 'CLIENT': 'Groupe LGM', 'TYPE': 'Série vidéo · Interview', 'FORMAT': 'Vertical · 3 min', 'PLATEFORME': 'LinkedIn', 'ANNÉE': '2026' },
+  skills: ['Réalisation', 'Tournage', 'Interview', 'Montage', 'Motion design'],
+  tools: ['Premiere Pro', 'After Effects'],
+};
